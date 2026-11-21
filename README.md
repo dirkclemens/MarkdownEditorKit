@@ -11,6 +11,16 @@ Markdown editor component for macOS apps (SwiftUI + AppKit), shared by
 - `MarkdownHTMLConverter` – Markdown to HTML (CommonMark basics plus tables, task lists,
   footnotes, definition lists, heading IDs, highlight, sub/superscript, emoji shortcodes)
 
+## Installation
+
+Xcode: File › Add Package Dependencies… and enter
+`https://github.com/dirkclemens/MarkdownEditorKit` (rule: Up to Next Major Version).
+
+To work on the package together with an app, drag the local `MarkdownEditorKit`
+folder into the app's Xcode project; the local copy then overrides the remote package
+until it is removed again. After changes: commit, tag a new version (e.g. `1.0.1`),
+push the tag, and run File › Packages › Update to Latest Package Versions in the apps.
+
 ## Usage
 
 ```swift
