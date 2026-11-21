@@ -76,7 +76,9 @@ final class LineNumberView: NSView {
 
         // Ist die Suchleiste eingeblendet, beginnt der Textbereich weiter unten:
         // Nummern nur neben dem sichtbaren Text zeichnen, nicht neben der Suchleiste.
-        NSBezierPath.clip(convert(scrollView.contentView.frame, from: scrollView))
+        // Nur senkrecht begrenzen: Der Textbereich liegt waagerecht rechts neben der Spalte.
+        let textArea = convert(scrollView.contentView.frame, from: scrollView)
+        NSBezierPath.clip(NSRect(x: bounds.minX, y: textArea.minY, width: bounds.width, height: textArea.height))
 
         func drawNumber(_ number: Int, in fragmentRect: NSRect) {
             let label = "\(number)" as NSString
